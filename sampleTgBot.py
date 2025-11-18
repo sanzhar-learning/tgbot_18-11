@@ -1,6 +1,11 @@
+from dotenv import load_dotenv
+import os
 import telebot
 
-bot = telebot.TeleBot('7024503878:AAF-vE9cLNVam9NzrhXmQPwqZR5yAxBtrn4')
+load_dotenv()
+TOKEN = os.getenv("BOT_TOKEN")
+
+bot = telebot.TeleBot(TOKEN)
 print('hey')
 
 #start command
@@ -13,7 +18,7 @@ def start_message(message):
 @bot.message_handler(content_types=['text'])
 def send_text(message):
     user = message.chat.id
-    
+
     if message.text == "help":
         bot.send_message(user,'instruction ... ')
 
@@ -28,10 +33,4 @@ def send_text(message):
 
 bot.infinity_polling()
 
-   
-
-
-# bot.send_photo(message.chat.id, 'https://drive.google.com/file/d/1DuCZu_U4R2xA0ZNzr6ln2EczkWKHyaiE/view?usp=sharing')
-
-
-
+# bot.send_photo(message.chat.id, '')
